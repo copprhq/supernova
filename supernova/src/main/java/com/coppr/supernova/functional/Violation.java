@@ -28,6 +28,9 @@ public class Violation {
     public static final Builder INTERNAL = builder()
             .status(500)
             .code("INTERNAL");
+    public static final Builder MAX_CAPACITY = builder()
+            .status(503)
+            .code("MAX_CAPACITY");
 
     private final int status;
     private final String code;

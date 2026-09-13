@@ -45,7 +45,8 @@ public final class Result<T> {
     /**
      * Shared instance for {@code successful()}.
      */
-    private static final Result<Void> EMPTY_SUCCESSFUL = new Result<>(null, EMPTY_VIOLATIONS, EMPTY_WARNINGS, null);
+    private static final Result<Void> EMPTY_SUCCESSFUL =
+            new Result<>(null, EMPTY_VIOLATIONS, EMPTY_WARNINGS, null);
 
     /**
      * Nullable value which does not trigger anything in result.
@@ -354,7 +355,12 @@ public final class Result<T> {
         }
         Result<T> recovered = Objects.requireNonNull(recovery.apply(violations));
         List<Warning> combinedWarnings = mergeWarnings(this.warnings, recovered.warnings);
-        return new Result<>(recovered.value, recovered.violations, combinedWarnings, recovered.interruption);
+        return new Result<>(
+                recovered.value,
+                recovered.violations,
+                combinedWarnings,
+                recovered.interruption
+        );
     }
 
     private static List<Warning> mergeWarnings(List<Warning> w1, List<Warning> w2) {
@@ -371,13 +377,13 @@ public final class Result<T> {
      *
      * @return the instance of the value
      */
-    public T get() throws ResultInterruptedException, ViolatedException {
+    public T get() throws ResultInterruptedException, ResultViolatedException {
         if (interruption != null) {
             throw new ResultInterruptedException(interruption);
         }
 
         if (!violations.isEmpty()) {
-            throw new ViolatedException(violations);
+            throw new ResultViolatedException(violations);
         }
 
         return value;
@@ -401,7 +407,7 @@ public final class Result<T> {
         }
 
         if (!violations.isEmpty()) {
-            throw new RuntimeException(new ViolatedException(violations));
+            throw new RuntimeException(new ResultViolatedException(violations));
         }
 
         return value;
