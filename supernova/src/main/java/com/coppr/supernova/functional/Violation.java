@@ -25,6 +25,9 @@ public class Violation {
     public static final Builder CONFLICT = builder()
             .status(409)
             .code("CONFLICT");
+    public static final Builder NOT_FOUND = builder()
+            .status(404)
+            .code("NOT_FOUND");
     public static final Builder INTERNAL = builder()
             .status(500)
             .code("INTERNAL");
