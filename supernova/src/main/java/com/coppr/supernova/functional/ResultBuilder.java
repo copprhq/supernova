@@ -1,6 +1,7 @@
 package com.coppr.supernova.functional;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -55,6 +56,9 @@ public final class ResultBuilder<T> {
     }
 
     public Result<T> build() {
-        return Result.of(value, violations, warnings, null);
+        List<Violation> sortedViolations = violations.stream()
+                .sorted(Comparator.comparingInt((Violation violation) -> violation.getPriority().getWeight()).reversed())
+                .toList();
+        return Result.of(value, sortedViolations, warnings, null);
     }
 }

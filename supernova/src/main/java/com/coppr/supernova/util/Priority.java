@@ -7,13 +7,13 @@ public enum Priority {
     HIGH(3),
     HIGHEST(4);
 
-    private final int i;
+    private final int weight;
 
-    Priority(int i) {
-        this.i = i;
+    Priority(int weight) {
+        this.weight = weight;
     }
 
-    public int getI() {
-        return i;
+    public int getWeight() {
+        return weight;
     }
 }
