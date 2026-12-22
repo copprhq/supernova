@@ -1,5 +1,7 @@
 package com.coppr.supernova.functional;
 
+import com.coppr.supernova.util.Priority;
+
 import java.util.Objects;
 
 /**
@@ -34,7 +36,11 @@ public class Violation {
     public static final Builder MAX_CAPACITY = builder()
             .status(503)
             .code("MAX_CAPACITY");
+    public static final Builder BAD_REQUEST = builder()
+            .status(400)
+            .code("BAD_REQUEST");
 
+    private final Priority priority;
     private final int status;
     private final String code;
     private final String message;
@@ -51,31 +57,51 @@ public class Violation {
      * Creates violation from object only.
      */
     public static Violation of(Object object) {
-        return new Violation(0, null, null, object);
+        return new Violation(Priority.NORMAL, 0, null, null, object);
     }
 
     /**
      * Creates violation from code and message.
      */
     public static Violation of(int status, String code, String message) {
-        return new Violation(status, code, message, null);
+        return new Violation(null, status, code, message, null);
+    }
+
+    /**
+     * Creates violation from code, message and priority.
+     */
+    public static Violation of(Priority priority, int status, String code, String message) {
+        return new Violation(priority, status, code, message, null);
     }
 
     /**
      * Creates violation from all variables.
      */
-    public static Violation of(int status, String code, String message, Object object) {
-        return new Violation(status, code, message, object);
+    public static Violation of(Priority priority, int status, String code, String message, Object object) {
+        return new Violation(priority, status, code, message, object);
     }
 
     /**
      * Construct all the fields.
      */
-    private Violation(int status, String code, String message, Object object) {
+    private Violation(Priority priority, int status, String code, String message, Object object) {
+        this.priority = Objects.requireNonNullElse(priority, Priority.NORMAL);
         this.status = status;
         this.object = object;
         this.code = Objects.requireNonNullElse(code, "");
         this.message = Objects.requireNonNullElse(message, "The result is violated");
+    }
+
+    /**
+     * Gets the priority of the violation.
+     *
+     * <p>Priority in violation is for which violation does the validation priorities to display in many case. But priority can also
+     * be used for other things.
+     *
+     * @return priority
+     */
+    public Priority getPriority() {
+        return priority;
     }
 
     /**
@@ -121,12 +147,18 @@ public class Violation {
      */
     public static final class Builder {
 
+        private Priority priority;
         private Object object;
         private int status;
         private String code;
         private String message;
 
         public Builder() {
+        }
+
+        public Builder priority(Priority priority) {
+            this.priority = priority;
+            return this;
         }
 
         public Builder object(Object object) {
@@ -150,7 +182,7 @@ public class Violation {
         }
 
         public Violation build() {
-            return new Violation(status, code, message, object);
+            return new Violation(priority, status, code, message, object);
         }
     }
 }
