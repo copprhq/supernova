@@ -334,7 +334,7 @@ public final class Result<T> {
             return this;
         }
 
-        return Result.successful(recovery.apply(violations), warnings);
+        return Result.successful(recovery.apply(violations));
     }
 
     /**

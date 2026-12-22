@@ -1,5 +1,7 @@
 package com.coppr.supernova.util;
 
+import com.coppr.supernova.functional.Violation;
+
 public enum Priority {
     LOWEST(0),
     LOW(1),

@@ -12,33 +12,31 @@ import java.util.Objects;
  */
 public class Violation {
 
-    // ----------
-    // Default Violations
-    // ----------
-    public static final Builder INVALID_VALUE = builder()
-            .status(400)
-            .code("INVALID_VALUE");
-    public static final Builder MISSING_VALUE = builder()
-            .status(400)
-            .code("MISSING_VALUE");
-    public static final Builder VALUE_MISMATCH = builder()
-            .status(400)
-            .code("VALUE_MISMATCH");
-    public static final Builder CONFLICT = builder()
-            .status(409)
-            .code("CONFLICT");
-    public static final Builder NOT_FOUND = builder()
-            .status(404)
-            .code("NOT_FOUND");
-    public static final Builder INTERNAL = builder()
-            .status(500)
-            .code("INTERNAL");
-    public static final Builder MAX_CAPACITY = builder()
-            .status(503)
-            .code("MAX_CAPACITY");
-    public static final Builder BAD_REQUEST = builder()
-            .status(400)
-            .code("BAD_REQUEST");
+    /**
+     * The type of the violation status code.
+     */
+    public enum Type {
+        INVALID_VALUE(400),
+        MISSING_VALUE(400),
+        VALUE_MISMATCH(400),
+        BAD_REQUEST(400),
+        NOT_FOUND(404),
+        CONFLICT(409),
+        INTERNAL(500),
+        MAX_CAPACITY(503);
+
+        private final int status;
+
+        Type(int status) {
+            this.status = status;
+        }
+
+        public Builder builder() {
+            return Violation.builder()
+                    .status(status)
+                    .code(name());
+        }
+    }
 
     private final Priority priority;
     private final int status;

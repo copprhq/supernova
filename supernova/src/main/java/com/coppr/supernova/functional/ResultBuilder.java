@@ -12,6 +12,9 @@ import java.util.List;
  */
 public final class ResultBuilder<T> {
 
+    private static final Comparator<Violation> VIOLATION_PRIORITY = Comparator.comparingInt((Violation violation) ->
+                    violation.getPriority().getWeight()).reversed();
+
     private final List<Violation> violations;
     private final List<Warning> warnings;
 
@@ -57,7 +60,7 @@ public final class ResultBuilder<T> {
 
     public Result<T> build() {
         List<Violation> sortedViolations = violations.stream()
-                .sorted(Comparator.comparingInt((Violation violation) -> violation.getPriority().getWeight()).reversed())
+                .sorted(VIOLATION_PRIORITY)
                 .toList();
         return Result.of(value, sortedViolations, warnings, null);
     }
